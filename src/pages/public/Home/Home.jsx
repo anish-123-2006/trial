@@ -64,6 +64,7 @@ const Home = () => {
           <video
             ref={videoRef}
             src="/intro-assets/portal_travel.mp4"
+            preload="auto"
             muted
             playsInline
             onEnded={handleVideoEnd}
@@ -77,17 +78,19 @@ const Home = () => {
       )}
 
       {/* 1. Hero Scroll Section */}
-      <HeroScroll />
+      <HeroScroll enableAnimation={videoEnded || videoRemoved} />
 
       {/* 2. Ring Scroll Section */}
-      <RingScroll />
+      <RingScroll enableAnimation={videoEnded || videoRemoved} />
 
       {/* 3. Content Sections */}
-      <div className="content-sections" style={{ position: 'relative', zIndex: 10, backgroundColor: 'black' }}>
-        <Events />
-        <Sponsors />
-        <Merchandise />
-      </div>
+      {videoRemoved && (
+        <div className="content-sections" style={{ position: 'relative', zIndex: 10, backgroundColor: 'black' }}>
+          <Events />
+          <Sponsors />
+          <Merchandise />
+        </div>
+      )}
     </div>
   );
 };

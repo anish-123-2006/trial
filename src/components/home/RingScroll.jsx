@@ -1,6 +1,6 @@
 import React, { useRef, useEffect, useState } from 'react';
 
-const RingScroll = () => {
+const RingScroll = ({ enableAnimation = true }) => {
     const canvasRef = useRef(null);
     const containerRef = useRef(null);
     const [images, setImages] = useState([]);
@@ -43,7 +43,7 @@ const RingScroll = () => {
 
     // Scroll handling and drawing
     useEffect(() => {
-        if (loading || images.length === 0) return;
+        if (loading || images.length === 0 || !enableAnimation) return;
 
         const canvas = canvasRef.current;
         const container = containerRef.current;
@@ -107,7 +107,7 @@ const RingScroll = () => {
         return () => {
             cancelAnimationFrame(animationFrameId);
         };
-    }, [loading, images]);
+    }, [loading, images, enableAnimation]);
 
     // Helper to draw image 'contain' style to keep full visibility
     const drawImageContain = (ctx, img, canvasWidth, canvasHeight) => {

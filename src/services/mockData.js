@@ -171,35 +171,67 @@ export const mockEvents = [
 export const mockSponsors = [
   {
     id: '1',
-    name: 'TechCorp',
-    logo: '/assets/images/sponsors/techcorp.png',
+    name: 'Google',
+    logo: null,
     tier: 'Platinum',
-    website: 'https://techcorp.com',
-    description: 'Leading technology solutions provider',
+    website: 'https://about.google',
+    description: 'Google LLC is an American multinational technology company acting as a holding company for Alphabet Inc. It specializes in Internet-related services and products, which include online advertising technologies, a search engine, cloud computing, software, and hardware.',
   },
   {
     id: '2',
-    name: 'InnovateLabs',
-    logo: '/assets/images/sponsors/innovate.png',
-    tier: 'Gold',
-    website: 'https://innovatelabs.com',
-    description: 'Innovation and research company',
+    name: 'Microsoft',
+    logo: null,
+    tier: 'Platinum',
+    website: 'https://microsoft.com',
+    description: 'Microsoft Corporation is an American multinational technology corporation which produces computer software, consumer electronics, personal computers, and related services.',
   },
   {
     id: '3',
-    name: 'StartupHub',
-    logo: '/assets/images/sponsors/startup.png',
-    tier: 'Silver',
-    website: 'https://startuphub.com',
-    description: 'Startup incubation platform',
+    name: 'Amazon',
+    logo: null,
+    tier: 'Gold',
+    website: 'https://amazon.com',
+    description: 'Amazon.com, Inc. is an American multinational technology company which focuses on e-commerce, cloud computing, digital streaming, and artificial intelligence.',
   },
   {
     id: '4',
-    name: 'CodeMasters',
-    logo: '/assets/images/sponsors/code.png',
+    name: 'Tesla',
+    logo: null,
+    tier: 'Gold',
+    website: 'https://tesla.com',
+    description: 'Tesla, Inc. is an American electric vehicle and clean energy company based in Austin, Texas. Tesla designs and manufactures electric cars, battery energy storage from home to grid-scale, solar panels and solar roof tiles.',
+  },
+  {
+    id: '5',
+    name: 'NVIDIA',
+    logo: null,
+    tier: 'Silver',
+    website: 'https://nvidia.com',
+    description: 'NVIDIA Corporation is an American multinational technology company incorporated in Delaware and based in Santa Clara, California. It designs graphics processing units (GPUs) for the gaming and professional markets.',
+  },
+  {
+    id: '6',
+    name: 'Intel',
+    logo: null,
+    tier: 'Silver',
+    website: 'https://intel.com',
+    description: 'Intel Corporation is an American multinational corporation and technology company headquartered in Santa Clara, California. It is the world\'s largest semiconductor chip manufacturer by revenue.',
+  },
+  {
+    id: '7',
+    name: 'IBM',
+    logo: null,
     tier: 'Bronze',
-    website: 'https://codemasters.com',
-    description: 'Coding education platform',
+    website: 'https://ibm.com',
+    description: 'International Business Machines Corporation (IBM) is an American multinational technology corporation headquartered in Armonk, New York, with operations in over 171 countries.',
+  },
+  {
+    id: '8',
+    name: 'Meta',
+    logo: null,
+    tier: 'Bronze',
+    website: 'https://meta.com',
+    description: 'Meta Platforms, Inc., doing business as Meta and formerly known as Facebook, Inc., is an American multinational technology conglomerate based in Menlo Park, California.',
   },
 ];
 
@@ -298,7 +330,7 @@ export const login = async (email, password) => {
   return new Promise((resolve, reject) => {
     setTimeout(() => {
       const user = mockUsers.find(u => u.email === email && u.password === password);
-      
+
       if (user) {
         // Don't send password to frontend
         const { password, ...userWithoutPassword } = user;
@@ -314,7 +346,7 @@ export const signup = async (userData) => {
   return new Promise((resolve, reject) => {
     setTimeout(() => {
       const existingUser = mockUsers.find(u => u.email === userData.email);
-      
+
       if (existingUser) {
         reject({ success: false, message: 'Email already registered' });
       } else {
@@ -326,9 +358,9 @@ export const signup = async (userData) => {
           orders: [],
           createdAt: new Date().toISOString(),
         };
-        
+
         mockUsers.push(newUser);
-        
+
         const { password, ...userWithoutPassword } = newUser;
         resolve({ success: true, user: userWithoutPassword });
       }
@@ -343,15 +375,15 @@ export const getEvents = async (filters = {}) => {
   return new Promise((resolve) => {
     setTimeout(() => {
       let filteredEvents = [...mockEvents];
-      
+
       if (filters.category) {
         filteredEvents = filteredEvents.filter(e => e.category === filters.category);
       }
-      
+
       if (filters.status) {
         filteredEvents = filteredEvents.filter(e => e.status === filters.status);
       }
-      
+
       resolve({ success: true, events: filteredEvents });
     }, 300);
   });
@@ -361,7 +393,7 @@ export const getEventById = async (id) => {
   return new Promise((resolve, reject) => {
     setTimeout(() => {
       const event = mockEvents.find(e => e.id === id);
-      
+
       if (event) {
         resolve({ success: true, event });
       } else {
@@ -376,20 +408,20 @@ export const registerForEvent = async (userId, eventId) => {
     setTimeout(() => {
       const user = mockUsers.find(u => u.id === userId);
       const event = mockEvents.find(e => e.id === eventId);
-      
+
       if (!user || !event) {
         reject({ success: false, message: 'User or event not found' });
         return;
       }
-      
+
       if (user.registeredEvents.includes(eventId)) {
         reject({ success: false, message: 'Already registered for this event' });
         return;
       }
-      
+
       user.registeredEvents.push(eventId);
       event.currentParticipants += 1;
-      
+
       resolve({ success: true, message: 'Successfully registered for event' });
     }, 500);
   });
@@ -413,11 +445,11 @@ export const getMerchandise = async (filters = {}) => {
   return new Promise((resolve) => {
     setTimeout(() => {
       let filteredMerch = [...mockMerchandise];
-      
+
       if (filters.category) {
         filteredMerch = filteredMerch.filter(m => m.category === filters.category);
       }
-      
+
       resolve({ success: true, merchandise: filteredMerch });
     }, 300);
   });
@@ -427,7 +459,7 @@ export const getMerchandiseById = async (id) => {
   return new Promise((resolve, reject) => {
     setTimeout(() => {
       const item = mockMerchandise.find(m => m.id === id);
-      
+
       if (item) {
         resolve({ success: true, item });
       } else {
@@ -447,14 +479,14 @@ export const placeOrder = async (userId, orderData) => {
         status: ORDER_STATUS.PENDING,
         orderDate: new Date().toISOString(),
       };
-      
+
       mockOrders.push(newOrder);
-      
+
       const user = mockUsers.find(u => u.id === userId);
       if (user) {
         user.orders.push(newOrder.id);
       }
-      
+
       resolve({ success: true, order: newOrder });
     }, 500);
   });
@@ -467,7 +499,7 @@ export const getUserProfile = async (userId) => {
   return new Promise((resolve, reject) => {
     setTimeout(() => {
       const user = mockUsers.find(u => u.id === userId);
-      
+
       if (user) {
         const { password, ...userWithoutPassword } = user;
         resolve({ success: true, user: userWithoutPassword });
@@ -482,7 +514,7 @@ export const updateUserProfile = async (userId, updates) => {
   return new Promise((resolve, reject) => {
     setTimeout(() => {
       const user = mockUsers.find(u => u.id === userId);
-      
+
       if (user) {
         Object.assign(user, updates);
         const { password, ...userWithoutPassword } = user;
@@ -523,7 +555,7 @@ export const createEvent = async (eventData) => {
         ...eventData,
         currentParticipants: 0,
       };
-      
+
       mockEvents.push(newEvent);
       resolve({ success: true, event: newEvent });
     }, 500);
@@ -534,7 +566,7 @@ export const updateEvent = async (eventId, updates) => {
   return new Promise((resolve, reject) => {
     setTimeout(() => {
       const event = mockEvents.find(e => e.id === eventId);
-      
+
       if (event) {
         Object.assign(event, updates);
         resolve({ success: true, event });

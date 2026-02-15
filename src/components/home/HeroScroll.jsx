@@ -1,7 +1,7 @@
 import React, { useRef, useEffect, useState } from 'react';
 import Timer from './Timer';
 
-const HeroScroll = () => {
+const HeroScroll = ({ enableAnimation = true }) => {
     const canvasRef = useRef(null);
     const containerRef = useRef(null);
     const dateTeaserRef = useRef(null); // Sequence 1
@@ -51,7 +51,7 @@ const HeroScroll = () => {
 
     // Scroll handling and drawing
     useEffect(() => {
-        if (loading || images.length === 0) return;
+        if (loading || images.length === 0 || !enableAnimation) return;
 
         const canvas = canvasRef.current;
         const container = containerRef.current;
@@ -126,7 +126,7 @@ const HeroScroll = () => {
         return () => {
             cancelAnimationFrame(animationFrameId);
         };
-    }, [loading, images]);
+    }, [loading, images, enableAnimation]);
 
     // Draw image helper
     const drawImageCover = (ctx, img, canvasWidth, canvasHeight) => {
@@ -151,7 +151,7 @@ const HeroScroll = () => {
     };
 
     return (
-        <div ref={containerRef} style={{ height: '300vh', position: 'relative', backgroundColor: 'black' }}>
+        <div ref={containerRef} style={{ height: '250vh', position: 'relative', backgroundColor: 'black' }}>
             <div style={{ position: 'sticky', top: 0, height: '100vh', overflow: 'hidden' }}>
                 <canvas ref={canvasRef} style={{ width: '100%', height: '100%', display: 'block' }} />
 

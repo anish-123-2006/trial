@@ -1,0 +1,374 @@
+/* 3D Cinematic Sponsors Styles */
+
+:root {
+  --pillar-width: 2080px;
+  /* Increased from 160px */
+  --pillar-height: 580px;
+  /* Increased from 300px */
+  --carousel-radius: 650px;
+  /* Increased radius to accommodate larger pillars */
+  --highlight-color: #00f3ff;
+  --highlight-glow: 0 0 30px rgba(0, 243, 255, 0.6);
+}
+
+.sponsors-stage {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  background: radial-gradient(circle at center, #0b0b15 0%, #000000 100%);
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  perspective: 2000px;
+  /* Adjusted perspective for larger scale */
+}
+
+/* Atmospheric Fog/Lighting */
+.stage-atmosphere {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 50% 50%, transparent 20%, #000 90%),
+    linear-gradient(to bottom, transparent 80%, rgba(0, 243, 255, 0.02) 100%);
+  z-index: 10;
+}
+
+.carousel-ring {
+  position: relative;
+  width: var(--pillar-width);
+  height: var(--pillar-height);
+  transform-style: preserve-3d;
+  transition: transform 0.1s linear;
+  will-change: transform;
+}
+
+/* Individual Pillar Container */
+.pillar-container {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  animation: float-pillar 6s ease-in-out infinite;
+  cursor: pointer;
+  /* Add pointer cursor */
+}
+
+.pillar-container:nth-child(2n) {
+  animation-delay: -2s;
+}
+
+.pillar-container:nth-child(3n) {
+  animation-delay: -4s;
+}
+
+@keyframes float-pillar {
+
+  0%,
+  100% {
+    transform: translateY(0px) var(--pillar-transform);
+  }
+
+  50% {
+    transform: translateY(-20px) var(--pillar-transform);
+  }
+}
+
+/* Pillar Image */
+.pillar-image {
+  width: 100%;
+  height: 100%;
+  /* Fill the container */
+  object-fit: contain;
+  /* Ensure it fits nicely */
+  filter: drop-shadow(0 0 15px rgba(0, 0, 0, 0.9));
+  transition: filter 0.4s ease, transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+/* Active State */
+.pillar-container.active {
+  z-index: 100;
+}
+
+.pillar-container.active .pillar-image {
+  filter: drop-shadow(0 0 40px var(--highlight-color)) brightness(1.1);
+  transform: scale(1.15);
+  /* Slightly larger scale on active */
+}
+
+.pillar-container:not(.active) .pillar-image {
+  opacity: 0.5;
+  filter: blur(2px) grayscale(0.6) brightness(0.6);
+}
+
+/* Sponsor Logo Overlay - Now "Inside" the pillar */
+.sponsor-logo-overlay {
+  position: absolute;
+  top: 48%;
+  /* Positioned mainly in the upper middle section of the stone */
+  left: 50%;
+  transform: translate(-50%, -50%) translateZ(10px);
+  /* Very slight push to sit "on" the surface */
+  width: 65%;
+  /* Constrain width to fit inside pillar art */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  backface-visibility: hidden;
+  pointer-events: none;
+  /* Let clicks pass to container */
+}
+
+.sponsor-logo-img {
+  max-width: 100%;
+  max-height: 80px;
+  object-fit: contain;
+  margin-bottom: 12px;
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.8));
+}
+
+.sponsor-name-text {
+  color: rgba(255, 255, 255, 0.9);
+  font-family: 'Cinzel', 'Trajan Pro', serif;
+  /* Stone-carved feel if available, else serif */
+  font-size: 1.1rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+
+  /* Engraved/Glowing Text Effect */
+  text-shadow:
+    0 1px 2px rgba(0, 0, 0, 1),
+    0 0 10px rgba(0, 243, 255, 0.3);
+
+  opacity: 0.8;
+  transition: opacity 0.3s, text-shadow 0.3s;
+}
+
+.pillar-container.active .sponsor-name-text {
+  opacity: 1;
+  text-shadow:
+    0 2px 4px rgba(0, 0, 0, 1),
+    0 0 20px var(--highlight-color);
+  color: #fff;
+}
+
+/* Modal */
+.sponsor-modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.85);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+  backdrop-filter: blur(5px);
+  animation: fade-in 0.3s ease-out;
+}
+
+.sponsor-modal {
+  background: rgba(20, 20, 30, 0.95);
+  border: 1px solid var(--highlight-color);
+  box-shadow: 0 0 30px rgba(0, 243, 255, 0.2);
+  padding: 2rem;
+  border-radius: 16px;
+  max-width: 500px;
+  width: 90%;
+  text-align: center;
+  position: relative;
+  animation: slide-up 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.modal-close {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  background: none;
+  border: none;
+  color: #fff;
+  cursor: pointer;
+  opacity: 0.7;
+  transition: opacity 0.2s;
+}
+
+.modal-close:hover {
+  opacity: 1;
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes slide-up {
+  from {
+    transform: translateY(50px) scale(0.9);
+    opacity: 0;
+  }
+
+  to {
+    transform: translateY(0) scale(1);
+    opacity: 1;
+  }
+}
+
+/* Click Hint */
+.click-hint {
+  position: absolute;
+  bottom: 10%;
+  left: 50%;
+  transform: translateX(-50%);
+  color: rgba(255, 255, 255, 0.6);
+  font-size: 0.9rem;
+  letter-spacing: 2px;
+  animation: pulse 2s infinite;
+  pointer-events: none;
+}
+
+@keyframes pulse {
+
+  0%,
+  100% {
+    opacity: 0.4;
+  }
+
+  50% {
+    opacity: 0.8;
+  }
+}
+
+/* Gamer Stats Panel (3D Overlay) */
+.sponsor-stats-panel {
+  background: transparent;
+  /* border: 1px solid var(--highlight-color); */
+  color: #fff;
+  padding: 15px;
+  width: 220px;
+  font-family: 'Inter', sans-serif;
+  /* Modern tech font */
+  border-radius: 8px;
+  box-shadow: none;
+  backdrop-filter: none;
+  /* 3D transform is handled by Drei Html, but we ensure it looks good */
+  user-select: none;
+}
+
+.stats-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid rgba(0, 243, 255, 0.3);
+  padding-bottom: 8px;
+  margin-bottom: 10px;
+}
+
+.stats-name {
+  font-weight: 700;
+  font-size: 1rem;
+  color: var(--highlight-color);
+  text-transform: uppercase;
+}
+
+.stats-tier {
+  font-size: 0.7rem;
+  background: rgba(0, 243, 255, 0.1);
+  padding: 2px 6px;
+  border-radius: 4px;
+  border: 1px solid rgba(0, 243, 255, 0.3);
+}
+
+.stats-body {
+  font-size: 0.8rem;
+}
+
+.stats-desc {
+  margin-top: 8px;
+  font-size: 0.75rem;
+  color: #ccc;
+  line-height: 1.4;
+  font-style: italic;
+}
+
+/* Modal Tier Badges */
+.tier-badge {
+  display: inline-block;
+  padding: 8px 16px;
+  border-radius: 20px;
+  font-size: 0.9rem;
+  font-weight: bold;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 1.5rem;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.5);
+}
+
+.tier-badge.platinum {
+  background: linear-gradient(135deg, #e5e4e2 0%, #ffffff 50%, #b4b4b4 100%);
+  color: #333;
+  border-color: #fff;
+  box-shadow: 0 0 15px rgba(255, 255, 255, 0.4);
+}
+
+.tier-badge.gold {
+  background: linear-gradient(135deg, #ffd700 0%, #ffec8b 50%, #d4af37 100%);
+  color: #4a3c00;
+  border-color: #ffd700;
+  box-shadow: 0 0 15px rgba(255, 215, 0, 0.4);
+}
+
+.tier-badge.silver {
+  background: linear-gradient(135deg, #c0c0c0 0%, #e6e6e6 50%, #a9a9a9 100%);
+  color: #333;
+  border-color: #c0c0c0;
+  box-shadow: 0 0 15px rgba(192, 192, 192, 0.4);
+}
+
+.tier-badge.bronze {
+  background: linear-gradient(135deg, #cd7f32 0%, #e6aa76 50%, #8c5620 100%);
+  color: #3e260e;
+  border-color: #cd7f32;
+  box-shadow: 0 0 15px rgba(205, 127, 50, 0.4);
+}
+
+/* Modal Visit Button */
+.modal-visit-btn {
+  display: inline-block;
+  padding: 12px 30px;
+  background: transparent;
+  color: var(--highlight-color);
+  font-weight: bold;
+  border: 1px solid var(--highlight-color);
+  border-radius: 30px;
+  text-decoration: none;
+  box-shadow: 0 0 10px rgba(0, 243, 255, 0.2);
+  transition: all 0.3s ease;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.modal-visit-btn:hover {
+  background: var(--highlight-color);
+  color: #000;
+  box-shadow: 0 0 25px rgba(0, 243, 255, 0.6);
+  transform: translateY(-2px);
+}
